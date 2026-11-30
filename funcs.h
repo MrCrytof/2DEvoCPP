@@ -4,8 +4,10 @@
 
 struct Creature {
     float x, y;
-    float dx, dy;
     float mass;
+    float speed;
+    float Cdx, Cdy;
+    float Cux, Cuy;
 };
 
 struct Food {
@@ -20,5 +22,8 @@ struct Food {
 * @param std::vector<Food> *Fod вказівник на верктор єди
 **/
 void spawn(int CountCreat, int CountFod, std::vector<Creature> *Creat , std::vector<Food> *Fod);
+
+void ToFood( std::vector<Creature> &Creat , std::vector<Food> Fod);
+
 
 #endif //INC_2D_EVO_FUNCS_H

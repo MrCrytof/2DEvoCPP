@@ -19,8 +19,6 @@ int main() {
 
     std::vector<Food> Fod;
 
-    float MinDist = 99999;
-
     spawn(10, 20, &Creat, &Fod);
 
     while (!WindowShouldClose()) {
@@ -28,16 +26,7 @@ int main() {
         BeginDrawing();
         ClearBackground(GRAY);
 
-        for (const Creature &creature : Creat) {
-            for (const Food &food : Fod) {
-
-                int length = sqrt((food.x - creature.x) * (food.y - creature.y));
-
-                if (length < MinDist) {
-                    MinDist = length;
-                }
-            }
-        }
+        ToFood( Creat, Fod);
 
         for (const Creature &creat : Creat) {
             DrawCircle(creat.x, creat.y, creat.mass, RED);
@@ -45,7 +34,6 @@ int main() {
 
         for (const Food &food : Fod) {
             DrawCircle(food.x, food.y, food.mass, GREEN);
-            printf("3");
         }
 
         EndDrawing();

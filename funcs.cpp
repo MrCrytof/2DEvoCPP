@@ -2,6 +2,7 @@
 #include <ctime>
 #include <random>
 #include <vector>
+#include <raylib.h>
 
 
 void spawn(int CountCreat, int CountFod, std::vector<Creature> *Creat , std::vector<Food> *Fod) {
@@ -11,7 +12,12 @@ void spawn(int CountCreat, int CountFod, std::vector<Creature> *Creat , std::vec
         Creat->push_back({
             static_cast<float>(100 + std::rand() % (700 - 100 + 1)),
             static_cast<float>(100 + std::rand() % (500 - 100 + 1)),
-            static_cast<float>(5 + std::rand() % (10 - 5 + 1))
+            static_cast<float>(5 + std::rand() % (10 - 5 + 1)),
+            static_cast<float>(20 + std::rand() % (40 - 20 + 1)),
+            9999,
+            9999,
+            0,
+            0
         });
     }
 
@@ -22,5 +28,30 @@ void spawn(int CountCreat, int CountFod, std::vector<Creature> *Creat , std::vec
             static_cast<float>(100 + std::rand() % (500 - 100 + 1)),
             static_cast<float>(3 + std::rand() % (7 - 3 + 1))
         });
+    }
+}
+
+void ToFood( std::vector<Creature> &Creat, std::vector<Food> Fod) {
+
+    float dt = GetFrameTime();
+
+    for (Creature &creature : Creat) {
+        float MinDist = 99999;
+        for (const Food &food : Fod) {
+
+            creature.Cdx = food.x - creature.x;
+            creature.Cdy = food.y - creature.y;
+
+            float distans = sqrt((creature.Cdx  * creature.Cdx ) + (creature.Cdy * creature.Cdy));
+
+            if (distans  < MinDist && distans != 0) {
+                MinDist = distans ;
+
+                creature.Cux = creature.Cdx /MinDist;
+                creature.Cuy = creature.Cdy/MinDist;
+            }
+        }
+        creature.x = creature.x + creature.Cux * creature.speed * dt;
+        creature.y = creature.y + creature.Cuy * creature.speed * dt;
     }
 }
