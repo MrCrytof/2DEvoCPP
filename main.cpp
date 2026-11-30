@@ -19,7 +19,7 @@ int main() {
 
     std::vector<Food> Fod;
 
-    float MinDist = 9999;
+    float MinDist = 99999;
 
     spawn(10, 20, &Creat, &Fod);
 
