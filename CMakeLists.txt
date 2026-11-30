@@ -9,7 +9,8 @@ set(RAYLIB_PATH "C:/raylib-6.2_win64_mingw-w64")
 
 add_executable(2D_Evo
         main.cpp
-        render.cpp
+        funcs.cpp
+        funcs.h
 )
 
 target_include_directories(2D_Evo PRIVATE
