@@ -23,6 +23,11 @@ struct Food {
 **/
 void spawn(int CountCreat, int CountFod, std::vector<Creature> *Creat , std::vector<Food> *Fod);
 
+/**
+*@brief существа идут к ближайшой єде
+*@param std::vector<Creature> *Creat вказівник на вектор существ
+*@param std::vector<Food> Fod масив(вектор) єди
+*/
 void ToFood( std::vector<Creature> &Creat , std::vector<Food> Fod);
 
 

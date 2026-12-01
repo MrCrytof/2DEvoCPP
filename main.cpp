@@ -26,7 +26,7 @@ int main() {
         BeginDrawing();
         ClearBackground(GRAY);
 
-        ToFood( Creat, Fod);
+        ToFood(Creat, Fod);
 
         for (const Creature &creat : Creat) {
             DrawCircle(creat.x, creat.y, creat.mass, RED);
