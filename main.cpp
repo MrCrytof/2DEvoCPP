@@ -28,6 +28,8 @@ int main() {
 
         ToFood(Creat, Fod);
 
+        Eating(Fod, Creat);
+
         for (const Creature &creat : Creat) {
             DrawCircle(creat.x, creat.y, creat.mass, RED);
         }
@@ -35,6 +37,8 @@ int main() {
         for (const Food &food : Fod) {
             DrawCircle(food.x, food.y, food.mass, GREEN);
         }
+
+        ReFood(20, &Fod);
 
         EndDrawing();
     }
